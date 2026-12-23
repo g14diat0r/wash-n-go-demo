@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="markTitle">
+  <title id="markTitle">Wash N' Go bubble mark</title>
+  <circle cx="28" cy="34" r="22" fill="#1E6FD9"/>
+  <circle cx="28" cy="34" r="16.5" fill="#F2F8FF"/>
+  <path d="M18 26c3.4-5 9.4-7.2 15-5.4" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="48" cy="18" r="8" fill="#E53935"/>
+  <path d="M44.6 15.4c1.4-1.6 3.6-2 5.4-1.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,45 @@
+:root {
+  --wash-blue: #1e6fd9;
+  --wash-blue-dark: #1557ad;
+  --sky-bubble: #8fc6ff;
+  --clean-white: #ffffff;
+  --foam: #f2f8ff;
+  --foam-deep: #e4f0fc;
+  --pop-red: #e53935;
+  --pop-red-dark: #c62828;
+  --deep-navy: #0b2545;
+  --ink-muted: #3d5673;
+  --line: #d3e3f4;
+  --open: #0f7a45;
+  --open-bg: #e5f6ec;
+  --running: #b42318;
+  --running-bg: #fdecea;
+  --reserved: #8a5a00;
+  --reserved-bg: #fff4d6;
+  --board: #0b2545;
+  --board-row: #123056;
+  --board-alt: #0f2b4d;
+  --focus: #1e6fd9;
+  --shadow: 0 1px 2px rgba(11, 37, 69, 0.06);
+
+  --font-sans: Inter, ui-rounded, "Segoe UI", "Trebuchet MS", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-board: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --wrap: 1120px;
+  --header-h: 4.5rem;
+  --utility-h: 2.25rem;
+}

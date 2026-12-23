@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Live Floor board for Wash N' Go. Washers and dryers in a two-column departure-style layout.">
+  <title>Live Floor | Wash N' Go</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <script src="../scripts/live-floor.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="utility-bar">
+    <div class="utility-bar__inner">
+      <a href="https://mitchellmanelius.studio" rel="noopener noreferrer">Return to mitchellmanelius.studio</a>
+      <p class="demo-badge">DEMO MOCKUP · Built by mitchellmanelius.studio</p>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/mark.svg" alt="">
+        <span class="brand__name">Wash N' Go</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="./" aria-current="page">Live Floor</a>
+        <a href="../reserve/">Reserve</a>
+        <a href="../pricing/">Pricing</a>
+        <a href="../visit/">Visit</a>
+        <a href="../account/">Account</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="site-main">
+    <section class="page-hero">
+      <div class="wrap">
+        <h1>Live Floor</h1>
+        <p class="lede">Airport-board layout for the whole shop. Washers in the left column, dryers in the right column. Status is simulated on this demo and never leaves your browser.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <p class="notice">Demo mockup: forms and checkout are disabled. This board uses local sample data only.</p>
+        <div class="floor-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter machines by status">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="open" aria-pressed="false">Open</button>
+            <button class="filter-btn" type="button" data-filter="running" aria-pressed="false">Running</button>
+            <button class="filter-btn" type="button" data-filter="reserved" aria-pressed="false">Reserved</button>
+          </div>
+          <button class="btn btn-quiet" type="button" data-refresh>Refresh board</button>
+        </div>
+        <p class="board-meta" data-board-meta>Sample board, updated locally. 8 washers open, 6 dryers open.</p>
+        <ul class="legend">
+          <li><span class="status status-open">Open</span></li>
+          <li><span class="status status-running">Running</span></li>
+          <li><span class="status status-reserved">Reserved</span></li>
+        </ul>
+        <div class="board" data-live-floor>
+          <section class="board-col" aria-labelledby="washers-heading">
+            <h2 id="washers-heading">Washers</h2>
+            <div class="board-head" aria-hidden="true">
+              <span>No.</span><span>Size</span><span>Status</span><span>Min</span>
+            </div>
+            <div class="board-row" data-kind="washer" data-status="open"><span>W01</span><span>20 lb</span><span class="status status-open">Open</span><span>--</span></div>
+            <div class="board-row" data-kind="washer" data-status="running"><span>W02</span><span>20 lb</span><span class="status status-running">Running</span><span>18</span></div>
+            <div class="board-row" data-kind="washer" data-status="open"><span>W03</span><span>20 lb</span><span class="status status-open">Open</span><span>--</span></div>
+            <div class="board-row" data-kind="washer" data-status="reserved"><span>W04</span><span>20 lb</span><span class="status status-reserved">Reserved</span><span>12</span></div>
+            <div class="board-row" data-kind="washer" data-status="running"><span>W05</span><span>20 lb</span><span class="status status-running">Running</span><span>7</span></div>
+            <div class="board-row" data-kind="washer" data-status="open"><span>W06</span><span>20 lb</span><span class="status status-open">Open</span><span>--</span></div>
+            <div class="board-row" data-kind="washer" data-status="running"><span>W07</span><span>20 lb</span><span class="status status-running">Running</span><span>24</span></div>
+            <div class="board-row" data-kind="washer" data-status="open"><span>W08</span><span>20 lb</span><span class="status status-open">Open</span><span>--</span></div>
+            <div class="board-row" data-kind="washer" data-status="open"><span>W09</span><span>40 lb</span><span class="status status-open">Open</span><span>--</span></div>
+            <div class="board-row" data-kind="washer" data-status="running"><span>W10</span><span>40 lb</span><span class="status status-running">Running</span><span>11</span></div>
+            <div class="board-row" data-kind="washer" data-status="reserved"><span>W11</span><span>40 lb</span><span class="status status-reserved">Reserved</span><span>9</span></div>
+            <div class="board-row" data-kind="washer" data-status="open"><span>W12</span><span>40 lb</span><span class="status status-open">Open</span><span>--</span></div>
+            <div class="board-row" data-kind="washer" data-status="running"><span>W13</span><span>40 lb</span><span class="status status-running">Running</span><span>31</span></div>
+            <div class="board-row" data-kind="washer" data-status="open"><span>W14</span><span>40 lb</span><span class="status status-open">Open</span><span>--</span></div>
+            <div class="board-row" data-kind="washer" data-status="running"><span>W15</span><span>60 lb</span><span class="status status-running">Running</span><span>15</span></div>
+            <div class="board-row" data-kind="washer" data-status="open"><span>W16</span><span>60 lb</span><span class="status status-open">Open</span><span>--</span></div>
+          </section>
+          <section class="board-col" aria-labelledby="dryers-heading">
+            <h2 id="dryers-heading">Dryers</h2>
+            <div class="board-head" aria-hidden="true">
+              <span>No.</span><span>Size</span><span>Status</span><span>Min</span>
+            </div>
+            <div class="board-row" data-kind="dryer" data-status="open"><span>D01</span><span>Stack</span><span class="status status-open">Open</span><span>--</span></div>
+            <div class="board-row" data-kind="dryer" data-status="running"><span>D02</span><span>Stack</span><span class="status status-running">Running</span><span>22</span></div>
+            <div class="board-row" data-kind="dryer" data-status="open"><span>D03</span><span>Stack</span><span class="status status-open">Open</span><span>--</span></div>
+            <div class="board-row" data-kind="dryer" data-status="running"><span>D04</span><span>Stack</span><span class="status status-running">Running</span><span>9</span></div>
+            <div class="board-row" data-kind="dryer" data-status="reserved"><span>D05</span><span>Stack</span><span class="status status-reserved">Reserved</span><span>14</span></div>
+            <div class="board-row" data-kind="dryer" data-status="open"><span>D06</span><span>Stack</span><span class="status status-open">Open</span><span>--</span></div>
+            <div class="board-row" data-kind="dryer" data-status="running"><span>D07</span><span>Stack</span><span class="status status-running">Running</span><span>16</span></div>
+            <div class="board-row" data-kind="dryer" data-status="open"><span>D08</span><span>Stack</span><span class="status status-open">Open</span><span>--</span></div>
+            <div class="board-row" data-kind="dryer" data-status="running"><span>D09</span><span>Stack</span><span class="status status-running">Running</span><span>28</span></div>
+            <div class="board-row" data-kind="dryer" data-status="open"><span>D10</span><span>Stack</span><span class="status status-open">Open</span><span>--</span></div>
+            <div class="board-row" data-kind="dryer" data-status="reserved"><span>D11</span><span>Stack</span><span class="status status-reserved">Reserved</span><span>6</span></div>
+            <div class="board-row" data-kind="dryer" data-status="open"><span>D12</span><span>Stack</span><span class="status status-open">Open</span><span>--</span></div>
+          </section>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-reserve" href="../reserve/">Hold a machine</a>
+          <a class="btn btn-quiet" href="../pricing/">See prices</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div>
+        <h2>Wash N' Go</h2>
+        <p>214 Harbor Street, Maplewood</p>
+        <p>Daily 6:00 AM to 10:00 PM</p>
+        <p>Phone (555) 014-2200</p>
+      </div>
+      <div>
+        <h2>On this site</h2>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../pricing/">Pricing</a></li>
+          <li><a href="../visit/">Visit</a></li>
+          <li><a href="../account/">Account</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Good to know</h2>
+        <p>The in-store wall TV uses this same two-column board. This page is a local demo.</p>
+      </div>
+      <p class="footer-note">Demo mockup: forms and checkout are disabled. Built by mitchellmanelius.studio.</p>
+    </div>
+  </footer>
+</body>
+</html>

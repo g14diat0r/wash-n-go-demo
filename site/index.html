@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Wash N' Go is a neighborhood laundromat demo. Check the live floor, see honest prices, and plan a visit.">
+  <title>Wash N' Go | Neighborhood laundromat</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <script src="scripts/live-floor.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="utility-bar">
+    <div class="utility-bar__inner">
+      <a href="https://mitchellmanelius.studio" rel="noopener noreferrer">Return to mitchellmanelius.studio</a>
+      <p class="demo-badge">DEMO MOCKUP · Built by mitchellmanelius.studio</p>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <img src="assets/mark.svg" alt="">
+        <span class="brand__name">Wash N' Go</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="live-floor/">Live Floor</a>
+        <a href="reserve/">Reserve</a>
+        <a href="pricing/">Pricing</a>
+        <a href="visit/">Visit</a>
+        <a href="account/">Account</a>
+      </nav>
+    </div>
+  </header>
+  <div class="hours-strip">
+    <div class="wrap">
+      <span><strong>Open daily</strong> 6:00 AM to 10:00 PM</span>
+      <span><strong>Last wash</strong> 9:15 PM</span>
+      <span><strong>Pay</strong> QR, Bluetooth, or quarters</span>
+    </div>
+  </div>
+  <main id="main" class="site-main">
+    <section class="home-hero">
+      <div class="wrap home-hero__grid">
+        <div>
+          <p class="muted">Harbor Street neighborhood laundromat</p>
+          <h1>Clean clothes, zero waiting.</h1>
+          <p class="lede">Check which washers and dryers are free, drop your load, and get on with your day. Same honest prices as the shop down the block, with a floor you can read before you leave home.</p>
+          <p class="live-pill"><span class="live-pill__dot" aria-hidden="true"></span> <span data-live-snapshot>8 washers free right now</span></p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="live-floor/">See the Floor</a>
+            <a class="btn btn-reserve" href="reserve/">Reserve</a>
+          </div>
+        </div>
+        <img class="hero-logo" src="assets/logo-cloud.svg" alt="Wash N' Go soap-bubble cloud logo">
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Live availability</h2>
+        <p class="section-intro">The same two-column board you see on the wall TV by the door. Washers on the left, dryers on the right.</p>
+        <div class="snapshot-grid">
+          <article class="card">
+            <h3>Washers</h3>
+            <p class="snapshot-stat" data-washer-free>8 open</p>
+            <p>16 machines, from 20 lb everyday loads to 60 lb comforters.</p>
+          </article>
+          <article class="card">
+            <h3>Dryers</h3>
+            <p class="snapshot-stat" data-dryer-free>6 open</p>
+            <p>12 double-stack dryers along the back wall, easy to scan from the aisle.</p>
+          </article>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="live-floor/">Open the Live Floor</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <p class="section-intro">Four steps. No app required to wash.</p>
+        <div class="split-4">
+          <article class="card">
+            <span class="step-num">1</span>
+            <h3>Check</h3>
+            <p>Open the Live Floor and see Open, Running, or Reserved before you walk over.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">2</span>
+            <h3>Reserve</h3>
+            <p>Hold a free machine for a short window if you want it waiting. Demo checkout stays off.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">3</span>
+            <h3>Wash</h3>
+            <p>Start at the machine with QR, Bluetooth, or quarters. Folding tables are up front.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">4</span>
+            <h3>Go</h3>
+            <p>Pop in, load up, and leave. Come back when the board says your cycle is done.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Honest prices</h2>
+        <p class="section-intro">Posted rates, no membership required to wash.</p>
+        <div class="split-3">
+          <article class="card">
+            <h3>20 lb washer</h3>
+            <p>Everyday loads, towels, and school clothes.</p>
+            <p class="price">$3.25 <span>per cycle</span></p>
+          </article>
+          <article class="card">
+            <h3>Dryer</h3>
+            <p>Thirty minutes on a double-stack dryer.</p>
+            <p class="price">$2.00 <span>or quarters</span></p>
+          </article>
+          <article class="card">
+            <h3>Wash, dry, fold</h3>
+            <p>Drop-off service, 12 lb minimum.</p>
+            <p class="price">$1.35 <span>per lb</span></p>
+          </article>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-quiet" href="pricing/">Full price list</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split-2">
+        <div>
+          <h2>What you will find inside</h2>
+          <p class="section-intro">A bright, practical floor with room to move a basket.</p>
+          <ul class="amenity-list">
+            <li>Cashless start at the machine, plus a quarter and change machine</li>
+            <li>Detergent, softener, and snack vending on the front wall</li>
+            <li>Wide aisles, folding tables, and a charging shelf by the dryers</li>
+            <li>A small lounge corner kept clear of the machine rows</li>
+            <li>Step-free entry and a side lot behind the building</li>
+          </ul>
+        </div>
+        <article class="card">
+          <h3>Visit today</h3>
+          <p>214 Harbor Street, Maplewood. Open 6:00 AM to 10:00 PM. The Live Floor on this site matches the wall board in the store.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="visit/">Hours and directions</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div>
+        <h2>Wash N' Go</h2>
+        <p>214 Harbor Street, Maplewood</p>
+        <p>Daily 6:00 AM to 10:00 PM</p>
+        <p>Phone (555) 014-2200</p>
+      </div>
+      <div>
+        <h2>On this site</h2>
+        <ul>
+          <li><a href="live-floor/">Live Floor</a></li>
+          <li><a href="pricing/">Pricing</a></li>
+          <li><a href="visit/">Visit</a></li>
+          <li><a href="account/">Account</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Good to know</h2>
+        <p>Fictional neighborhood shop for a studio portfolio demo. Forms and checkout stay disabled.</p>
+      </div>
+      <p class="footer-note">Demo mockup: forms and checkout are disabled. Built by mitchellmanelius.studio.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "wash-n-go",
+  "private": true,
+  "description": "Standalone static demo site for the fictional Wash N' Go neighborhood laundromat.",
+  "scripts": {
+    "test": "node --test tests/site.test.js tests/security.test.js"
+  }
+}

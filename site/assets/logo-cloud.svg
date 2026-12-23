@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 236" width="320" height="236" role="img" aria-labelledby="logoCloudTitle">
+  <title id="logoCloudTitle">Wash N' Go soap-bubble cloud logo</title>
+  <g fill="#1E6FD9">
+    <circle cx="78" cy="128" r="54"/>
+    <circle cx="128" cy="82" r="58"/>
+    <circle cx="186" cy="78" r="52"/>
+    <circle cx="236" cy="112" r="46"/>
+    <circle cx="250" cy="158" r="38"/>
+    <circle cx="196" cy="176" r="50"/>
+    <circle cx="132" cy="180" r="48"/>
+    <circle cx="78" cy="172" r="42"/>
+    <circle cx="168" cy="124" r="46"/>
+  </g>
+  <g fill="#FFFFFF">
+    <circle cx="78" cy="128" r="48"/>
+    <circle cx="128" cy="82" r="52"/>
+    <circle cx="186" cy="78" r="46"/>
+    <circle cx="236" cy="112" r="40"/>
+    <circle cx="250" cy="158" r="32"/>
+    <circle cx="196" cy="176" r="44"/>
+    <circle cx="132" cy="180" r="42"/>
+    <circle cx="78" cy="172" r="36"/>
+    <circle cx="168" cy="124" r="42"/>
+  </g>
+  <g fill="none" stroke="#8FC6FF" stroke-width="3.2" stroke-linecap="round">
+    <path d="M58 108c8-16 24-24 40-22"/>
+    <path d="M112 58c10-12 26-16 40-12"/>
+    <path d="M214 92c10-8 22-8 30 0"/>
+    <path d="M92 188c12 8 28 10 42 4"/>
+    <path d="M214 188c10 6 22 6 32 0"/>
+  </g>
+  <g fill="#F2F8FF" stroke="#8FC6FF" stroke-width="2">
+    <circle cx="96" cy="118" r="9"/>
+    <circle cx="214" cy="108" r="8"/>
+    <circle cx="148" cy="168" r="7"/>
+    <circle cx="176" cy="96" r="6"/>
+  </g>
+  <circle cx="268" cy="78" r="16" fill="#E53935"/>
+  <path d="M260 72c3-4 8-5 12-3" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+  <g fill="#1E6FD9" font-family="Inter, 'Trebuchet MS', 'Segoe UI', sans-serif" font-weight="800" text-anchor="middle">
+    <text x="158" y="104" font-size="38">Wash</text>
+    <text x="150" y="140" font-size="30">N</text>
+    <text x="158" y="180" font-size="40">GO</text>
+  </g>
+  <path d="M168 118c2.4.2 3.6 1.8 3.4 4.1-.2 2.6-1.8 4.4-4.3 5.3" fill="none" stroke="#E53935" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

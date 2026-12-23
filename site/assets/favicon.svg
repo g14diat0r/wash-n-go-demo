@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="faviconTitle">
+  <title id="faviconTitle">Wash N' Go bubble</title>
+  <circle cx="14" cy="17" r="11" fill="#1E6FD9"/>
+  <circle cx="14" cy="17" r="8.2" fill="#8FC6FF"/>
+  <path d="M9.2 13.4c1.6-2.4 4.4-3.4 7-2.6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="24.5" cy="9.5" r="4.2" fill="#E53935"/>
+  <path d="M22.8 8.2c.7-.8 1.8-1 2.7-.6" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round"/>
+</svg>

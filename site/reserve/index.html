@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Reserve a washer or dryer at Wash N' Go. Demo mockup with checkout disabled.">
+  <title>Reserve | Wash N' Go</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <script src="../scripts/live-floor.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="utility-bar">
+    <div class="utility-bar__inner">
+      <a href="https://mitchellmanelius.studio" rel="noopener noreferrer">Return to mitchellmanelius.studio</a>
+      <p class="demo-badge">DEMO MOCKUP · Built by mitchellmanelius.studio</p>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/mark.svg" alt="">
+        <span class="brand__name">Wash N' Go</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../live-floor/">Live Floor</a>
+        <a href="./" aria-current="page">Reserve</a>
+        <a href="../pricing/">Pricing</a>
+        <a href="../visit/">Visit</a>
+        <a href="../account/">Account</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="site-main">
+    <section class="page-hero">
+      <div class="wrap">
+        <h1>Reserve a machine</h1>
+        <p class="lede">Hold a free washer or dryer for 20 minutes. The hold fee in this demo is $1.00. Nothing is charged here.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap split-2">
+        <article class="card">
+          <h2>Hold form</h2>
+          <p class="notice">Demo mockup: forms and checkout are disabled.</p>
+          <form class="form-card" data-demo-form>
+            <div class="field">
+              <label for="machine">Machine</label>
+              <select id="machine" name="machine" disabled>
+                <option>W01, 20 lb washer, Open</option>
+                <option>W09, 40 lb washer, Open</option>
+                <option>D01, stack dryer, Open</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="window">Start window</label>
+              <select id="window" name="window" disabled>
+                <option>Next 20 minutes</option>
+                <option>In 20 to 40 minutes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="hold-name">Name for the hold</label>
+              <input id="hold-name" name="hold-name" type="text" value="Demo guest" disabled>
+            </div>
+            <button class="btn btn-reserve" type="submit" disabled>Pay $1.00 hold</button>
+          </form>
+        </article>
+        <div>
+          <article class="card">
+            <h2>How a hold works</h2>
+            <ul class="check-list">
+              <li>Pick an Open machine on the Live Floor.</li>
+              <li>A $1.00 hold keeps it for 20 minutes.</li>
+              <li>Start the cycle at the machine with QR, Bluetooth, or quarters.</li>
+              <li>If you miss the window, the machine returns to Open.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Walk-in still works</h3>
+            <p>You do not need a reservation to wash. Check the board, grab an Open machine, and pay at the drum.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="../live-floor/">See the Floor</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div>
+        <h2>Wash N' Go</h2>
+        <p>214 Harbor Street, Maplewood</p>
+        <p>Daily 6:00 AM to 10:00 PM</p>
+        <p>Phone (555) 014-2200</p>
+      </div>
+      <div>
+        <h2>On this site</h2>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../live-floor/">Live Floor</a></li>
+          <li><a href="../pricing/">Pricing</a></li>
+          <li><a href="../visit/">Visit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Good to know</h2>
+        <p>Reservation checkout is a visual mockup only. No payment is collected.</p>
+      </div>
+      <p class="footer-note">Demo mockup: forms and checkout are disabled. Built by mitchellmanelius.studio.</p>
+    </div>
+  </footer>
+</body>
+</html>
