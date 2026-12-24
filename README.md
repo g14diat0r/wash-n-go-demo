@@ -64,7 +64,7 @@ The Live Floor is the signature page. It uses a two-column airport-departure lay
 | Visit | `site/visit/index.html` | Fictional address, hours, access notes, illustrated map |
 | Account | `site/account/index.html` | Disabled sign-in and a sample loyalty card |
 
-Every page carries a slim top utility bar. The left side is a return link to mitchellmanelius.studio. The right side is the label `DEMO MOCKUP · Built by mitchellmanelius.studio`.
+Every page carries a slim top utility bar. The left side is a return link to mitchellmanelius.studio/portfolio/mock-businesses/. The right side is the label `DEMO MOCKUP · Built by mitchellmanelius.studio`.
 
 ## Design choices
 
@@ -82,7 +82,7 @@ Copy is short and local. The street address, phone number, and map are fictional
 
 This mockup is built so a visitor cannot send data, buy anything, or wander off to another site except the studio return link.
 
-- The only external URL in the project is `https://mitchellmanelius.studio`. SVG files also declare the standard SVG namespace so browsers can render them. That namespace is a vocabulary name, not a fetched link.
+- The only external URL in the project is `https://mitchellmanelius.studio/portfolio/mock-businesses/`. SVG files also declare the standard SVG namespace so browsers can render them. That namespace is a vocabulary name, not a fetched link.
 - There are no CDNs, no Google Fonts, no map embeds, and no analytics.
 - Forms have no `action` URL. Inputs and submit buttons are `disabled`. Pages that show a form also show: `Demo mockup: forms and checkout are disabled.`
 - JavaScript never calls `fetch` or `XMLHttpRequest`. Live Floor refresh only rewrites local sample rows.
