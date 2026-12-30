@@ -23,6 +23,7 @@ The Live Floor is the signature page. It uses a two-column airport-departure lay
     security.test.js
   site/
     index.html
+    404.html
     robots.txt
     _headers
     .well-known/security.txt
@@ -39,10 +40,13 @@ The Live Floor is the signature page. It uses a two-column airport-departure lay
       live-floor.js
     assets/
       logo-cloud.svg
-      logo-lockup.svg
       mark.svg
       favicon.svg
       map-visit.svg
+      renders/
+        wash-n-go-across-street.webp
+        wash-n-go-storefront.webp
+        wash-n-go-interior.webp
 ```
 
 - `site/` is the public web root.

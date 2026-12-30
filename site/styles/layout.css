@@ -253,9 +253,21 @@ a:hover {
   align-items: center;
 }
 
-.hero-logo {
-  justify-self: center;
-  width: min(100%, 22rem);
+.render-image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.render-figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.render-figure figcaption {
+  margin-top: var(--space-2);
+  color: var(--ink-muted);
+  font-size: 0.95rem;
 }
 
 .split-2,
@@ -309,10 +321,6 @@ a:hover {
 
   .site-nav {
     justify-content: flex-start;
-  }
-
-  .hero-logo {
-    width: min(100%, 16rem);
   }
 }
 

@@ -18,6 +18,7 @@ const REQUIRED_PAGES = [
   "pricing/index.html",
   "visit/index.html",
   "account/index.html",
+  "404.html",
 ];
 
 function walk(dir, files = []) {
@@ -67,11 +68,22 @@ function resolveInternal(fromFile, href) {
   if (!clean) {
     return fromFile;
   }
-  const resolved = path.resolve(path.dirname(fromFile), clean);
+  const resolved = clean.startsWith("/") ? path.join(SITE, clean) : path.resolve(path.dirname(fromFile), clean);
   if (fs.existsSync(resolved) && fs.statSync(resolved).isDirectory()) {
     return path.join(resolved, "index.html");
   }
   return resolved;
+}
+
+function parseImages(html) {
+  return [...html.matchAll(/<img\b([^>]*)>/gi)].map((match) => {
+    const attrs = {};
+    const pattern = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+)))?/g;
+    for (const attr of match[1].matchAll(pattern)) {
+      attrs[attr[1].toLowerCase()] = attr[2] ?? attr[3] ?? attr[4] ?? "";
+    }
+    return attrs;
+  });
 }
 
 describe("Wash N' Go static site", () => {
@@ -184,5 +196,83 @@ describe("Wash N' Go static site", () => {
     assert.match(html, /data-kind=["']dryer["']/);
     const css = read(path.join(SITE, "styles/components.css"));
     assert.match(css, /\.board\s*\{[^}]*grid-template-columns:\s*1fr 1fr/s);
+  });
+
+  it("ships the approved renders and references every one", () => {
+    const assets = {
+      "wash-n-go-across-street.webp": ["index.html"],
+      "wash-n-go-storefront.webp": ["index.html", "visit/index.html"],
+      "wash-n-go-interior.webp": ["index.html"],
+    };
+    for (const [name, pages] of Object.entries(assets)) {
+      const file = path.join(SITE, "assets/renders", name);
+      assert.equal(fs.existsSync(file), true, name + " is missing");
+      const data = fs.readFileSync(file);
+      assert.equal(data.toString("ascii", 0, 4), "RIFF", name);
+      assert.equal(data.toString("ascii", 8, 12), "WEBP", name);
+      for (const page of pages) {
+        const pageFile = path.join(SITE, page);
+        const images = parseImages(read(pageFile));
+        assert.equal(
+          images.some((img) => resolveInternal(pageFile, img.src) === file),
+          true,
+          page + " does not reference " + name
+        );
+      }
+    }
+    const hero = parseImages(read(path.join(SITE, "index.html"))).find((img) =>
+      img.src.endsWith("wash-n-go-interior.webp")
+    );
+    assert.equal(hero.loading, "eager");
+    assert.equal(hero.fetchpriority, "high");
+  });
+
+  it("provides a noindex 404 page with the studio return link", () => {
+    const html = read(path.join(SITE, "404.html"));
+    assert.match(html, /<meta\s+name="robots"\s+content="noindex,\s*nofollow">/);
+    assert.equal(
+      html.includes('<a href="' + STUDIO_URL + '" rel="noopener noreferrer">' + RETURN_TEXT + "</a>"),
+      true
+    );
+    assert.match(html, /<header class="site-header">/);
+    assert.match(html, /<footer class="site-footer">/);
+    for (const ref of [...attrValues(html, "href"), ...attrValues(html, "src")]) {
+      assert.equal(
+        ref === STUDIO_URL || ref.startsWith("#") || (ref.startsWith("/") && !ref.startsWith("//")),
+        true,
+        "404 reference must work from nested URLs: " + ref
+      );
+    }
+  });
+
+  it("sets accurate width, height, and alt attributes on every image", () => {
+    for (const file of htmlPages()) {
+      for (const img of parseImages(read(file))) {
+        const label = path.relative(SITE, file) + ": " + img.src;
+        assert.match(img.width || "", /^[1-9]\d*$/, label + " needs a width");
+        assert.match(img.height || "", /^[1-9]\d*$/, label + " needs a height");
+        assert.equal(Object.hasOwn(img, "alt"), true, label + " needs an alt attribute");
+        if (!img.src.endsWith("assets/mark.svg")) {
+          assert.notEqual(img.alt.trim(), "", label + " needs descriptive alt text");
+        }
+        const target = resolveInternal(file, img.src);
+        let expected;
+        if (target.endsWith(".svg")) {
+          expected = read(target).match(/viewBox="[\d.-]+\s+[\d.-]+\s+([\d.]+)\s+([\d.]+)"/).slice(1, 3).map(Number);
+        } else {
+          const data = fs.readFileSync(target);
+          const kind = data.toString("ascii", 12, 16);
+          if (kind === "VP8 ") {
+            expected = [data.readUInt16LE(26) & 0x3fff, data.readUInt16LE(28) & 0x3fff];
+          } else if (kind === "VP8X") {
+            expected = [data.readUIntLE(24, 3) + 1, data.readUIntLE(27, 3) + 1];
+          } else if (kind === "VP8L") {
+            const bits = data.readUInt32LE(21);
+            expected = [(bits & 0x3fff) + 1, ((bits >>> 14) & 0x3fff) + 1];
+          }
+        }
+        assert.deepEqual([Number(img.width), Number(img.height)], expected, label + " dimensions do not match the asset");
+      }
+    }
   });
 });
