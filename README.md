@@ -45,8 +45,12 @@ The Live Floor is the signature page. It uses a two-column airport-departure lay
       map-visit.svg
       renders/
         wash-n-go-across-street.webp
-        wash-n-go-storefront.webp
+        wash-n-go-storefront.webp (retired straight-on view, kept but no longer used)
         wash-n-go-interior.webp
+        wash-n-go-laundromat-hero.webp
+        wash-n-go-low-row.webp
+        wash-n-go-fold-counter.webp
+        wash-n-go-screen-detail.webp
 ```
 
 - `site/` is the public web root.

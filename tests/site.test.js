@@ -201,8 +201,11 @@ describe("Wash N' Go static site", () => {
   it("ships the approved renders and references every one", () => {
     const assets = {
       "wash-n-go-across-street.webp": ["index.html"],
-      "wash-n-go-storefront.webp": ["index.html", "visit/index.html"],
+      "wash-n-go-laundromat-hero.webp": ["index.html", "visit/index.html"],
       "wash-n-go-interior.webp": ["index.html"],
+      "wash-n-go-low-row.webp": ["index.html"],
+      "wash-n-go-fold-counter.webp": ["index.html"],
+      "wash-n-go-screen-detail.webp": ["index.html"],
     };
     for (const [name, pages] of Object.entries(assets)) {
       const file = path.join(SITE, "assets/renders", name);
@@ -225,6 +228,15 @@ describe("Wash N' Go static site", () => {
     );
     assert.equal(hero.loading, "eager");
     assert.equal(hero.fetchpriority, "high");
+    for (const file of htmlPages()) {
+      assert.equal(read(file).includes("wash-n-go-storefront.webp"), false, file + " still references the retired storefront render");
+    }
+    const lazy = ["wash-n-go-across-street.webp", "wash-n-go-laundromat-hero.webp", "wash-n-go-low-row.webp", "wash-n-go-fold-counter.webp", "wash-n-go-screen-detail.webp"];
+    for (const img of htmlPages().flatMap((file) => parseImages(read(file)))) {
+      if (lazy.some((name) => img.src.endsWith(name))) {
+        assert.equal(img.loading, "lazy", img.src + " should lazy load");
+      }
+    }
   });
 
   it("provides a noindex 404 page with the studio return link", () => {
