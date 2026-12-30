@@ -6,7 +6,7 @@ const { execFileSync } = require("node:child_process");
 
 const ROOT = path.resolve(__dirname, "..");
 const SITE = path.join(ROOT, "site");
-const STUDIO_URL = "https://mitchellmanelius.studio";
+const STUDIO_URL = "https://mitchellmanelius.studio/portfolio/mock-businesses/";
 const SECURITY_CONTACT = "founder@mitchellmanelius.studio";
 
 const REQUIRED_HEADERS = {
@@ -349,7 +349,7 @@ describe("Wash N' Go security hardening", () => {
     for (const file of htmlFiles()) {
       const html = read(file);
       assert.match(html, /<meta\s+name=["']robots["']\s+content=["']noindex,\s*nofollow["']/i);
-      const studioLinks = html.match(/<a\b[^>]*href=["']https:\/\/mitchellmanelius\.studio["'][^>]*>/gi) || [];
+      const studioLinks = html.match(/<a\b[^>]*href=["']https:\/\/mitchellmanelius\.studio\/portfolio\/mock-businesses\/["'][^>]*>/gi) || [];
       assert.equal(studioLinks.length > 0, true, file + " is missing the studio return link");
       for (const link of studioLinks) {
         assert.match(link, /rel=["']noopener noreferrer["']/, file + " studio link is missing rel=noopener noreferrer");

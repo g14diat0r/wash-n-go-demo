@@ -5,7 +5,7 @@ const path = require("node:path");
 
 const ROOT = path.resolve(__dirname, "..");
 const SITE = path.join(ROOT, "site");
-const STUDIO_URL = "https://mitchellmanelius.studio";
+const STUDIO_URL = "https://mitchellmanelius.studio/portfolio/mock-businesses/";
 const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
 const RETURN_TEXT = "Return to mitchellmanelius.studio";
 const DEMO_LABEL = "DEMO MOCKUP · Built by mitchellmanelius.studio";
