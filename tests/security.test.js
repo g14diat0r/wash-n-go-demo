@@ -366,7 +366,7 @@ describe("Wash N' Go security hardening", () => {
     }
     const pkg = JSON.parse(read(path.join(ROOT, "package.json")));
     assert.equal(pkg.dependencies, undefined);
-    assert.equal(pkg.devDependencies, undefined);
+    assert.deepEqual(pkg.devDependencies, { wrangler: "4.177.0" });
     assert.equal(pkg.optionalDependencies, undefined);
   });
 

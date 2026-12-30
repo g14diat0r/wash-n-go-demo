@@ -4,5 +4,8 @@
   "description": "Standalone static demo site for the fictional Wash N' Go neighborhood laundromat.",
   "scripts": {
     "test": "node --test tests/site.test.js tests/security.test.js tests/francis-gate.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
   }
 }
