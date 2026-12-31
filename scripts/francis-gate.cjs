@@ -4,10 +4,15 @@
 // Francis-pass gate for production deploys.
 //
 // Passes only when the commit being deployed is the current tip of main and
-// came from exactly one merged pull request into main whose final head commit
-// carries a "francis/security-review" commit status of "success", and the
-// deployed commit's tree is identical to that reviewed head's tree.
-// Every other outcome, including any API or input error, exits non-zero.
+// came from exactly one merged pull request into main, and either:
+// - the latest "francis/security-review" commit status on TARGET_SHA itself is
+//   "success", or
+// - TARGET_SHA has no such status, the pull request's final head commit
+//   carries a latest status of "success", and the deployed commit's tree is
+//   identical to that reviewed head's tree.
+// If TARGET_SHA has a latest status that is not success, the gate denies
+// immediately. Every other outcome, including any API or input error, exits
+// non-zero.
 
 const STATUS_CONTEXT = "francis/security-review";
 const REQUIRED_REF = "refs/heads/main";
@@ -61,6 +66,14 @@ function createClient(env, fetchImpl) {
   };
 }
 
+async function latestFrancisStatus(get, sha) {
+  const combined = (await get("/commits/" + sha + "/status")).body;
+  if (!combined || !Array.isArray(combined.statuses)) deny("unexpected status response for " + short(sha));
+  if (Number(combined.total_count) > combined.statuses.length) deny("status list for " + short(sha) + " is incomplete");
+  // The combined status endpoint returns the latest status for each context first.
+  return combined.statuses.find((s) => s && String(s.context || "").toLowerCase() === STATUS_CONTEXT) || null;
+}
+
 async function runGate(env, fetchImpl) {
   const notes = [];
   const ref = String(env.GITHUB_REF || "");
@@ -99,6 +112,15 @@ async function runGate(env, fetchImpl) {
   if (!SHA_PATTERN.test(head || "")) deny("could not read the head commit of pull request #" + pr.number);
   notes.push("Commit came from merged pull request #" + pr.number + ", final head " + head + ".");
 
+  const latestOnTarget = await latestFrancisStatus(get, target);
+  if (latestOnTarget) {
+    if (latestOnTarget.state !== "success") {
+      deny("latest " + STATUS_CONTEXT + " status on " + short(target) + " is " + String(latestOnTarget.state) + ", not success");
+    }
+    notes.push("Latest " + STATUS_CONTEXT + " status on " + target + " is success.");
+    return { ok: true, pr: pr.number, head, target, notes };
+  }
+
   const headCommit = (await get("/git/commits/" + head)).body;
   const headTree = headCommit && headCommit.tree && String(headCommit.tree.sha || "").toLowerCase();
   if (!SHA_PATTERN.test(headTree || "")) deny("could not read the tree of reviewed head " + short(head));
@@ -107,11 +129,7 @@ async function runGate(env, fetchImpl) {
   }
   notes.push("Deployed tree " + targetTree + " is identical to the reviewed head's tree.");
 
-  const combined = (await get("/commits/" + head + "/status")).body;
-  if (!combined || !Array.isArray(combined.statuses)) deny("unexpected status response for " + short(head));
-  if (Number(combined.total_count) > combined.statuses.length) deny("status list for " + short(head) + " is incomplete");
-  // The combined status endpoint returns the latest status for each context first.
-  const latest = combined.statuses.find((s) => s && String(s.context || "").toLowerCase() === STATUS_CONTEXT);
+  const latest = await latestFrancisStatus(get, head);
   if (!latest) deny("no " + STATUS_CONTEXT + " status on reviewed head " + short(head) + " of pull request #" + pr.number);
   if (latest.state !== "success") {
     deny("latest " + STATUS_CONTEXT + " status on " + short(head) + " is " + String(latest.state) + ", not success");
