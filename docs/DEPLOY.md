@@ -41,22 +41,22 @@ With the GitHub CLI:
 gh api -X POST repos/g14diat0r/wash-n-go-demo/statuses/<PR head SHA> -f state=success -f context=francis/security-review -f description="Francis security review passed"
 ```
 
-Through the GitHub connector, the equivalent is the "create a commit status" call with the same repository, SHA, state and context. Francis has no separate GitHub identity, so the status shows as g14diat0r. The gate checks the context and state, not who set it.
+Through the GitHub connector, the equivalent is the "create a commit status" call with the same repository, SHA, state and context. Francis has no separate GitHub identity, so the status shows as g14diat0r. The gate counts a `francis/security-review` status only when GitHub records `creator.login` as `g14diat0r`. Statuses from any other account, or with no creator, are ignored on both the deployed commit and the pull request head.
 
 Rules for the pass:
 
 - Set it on the head SHA. After a squash or stacked merge, also set it on the merge commit on `main`.
 - Any new push to the pull request creates a new head SHA with no status, so the old pass no longer applies and Francis reviews again.
-- To withdraw a pass, post the same context on the same SHA with `"state": "failure"`. The gate uses the latest status for the context.
+- To withdraw a pass, post the same context on the same SHA with `"state": "failure"`. The gate uses the latest `g14diat0r` status for the context, by `created_at`.
 - Francis should set the status only after his review passes, on the head he reviewed, and on the `main` commit after he has checked the merged tree.
 
-The gate also passes when the latest `francis/security-review` status on the commit being deployed is `success`. After any squash or stacked merge, Francis checks the merged tree and re-posts on the main commit. If that commit has no Francis status, the gate uses the pull-request-head path above. If the latest Francis status on the deployed commit is `pending`, `failure`, `error`, or any other state besides `success`, the gate denies immediately.
+The gate also passes when the latest `francis/security-review` status from `g14diat0r` on the commit being deployed is `success`. After any squash or stacked merge, Francis checks the merged tree and re-posts on the main commit. If that commit has no trusted Francis status, the gate uses the pull-request-head path above. If the latest trusted Francis status on the deployed commit is `pending`, `failure`, `error`, or any other state besides `success`, the gate denies immediately.
 
 ## Why each gate fails closed
 
 **The Francis check fails, so the deploy job never starts.** `deploy` has `needs: francis-gate`. GitHub skips a job whose dependency failed, so a failed gate means `deploy` never starts, no approval is requested, and the Cloudflare token is never read. The gate exits non-zero for every uncertain case:
 
-- a latest `francis/security-review` status on the deployed commit that is not `success`; or, when that commit has no Francis status, no success status on the reviewed head, or the head's latest state is `pending`, `failure` or `error`;
+- a latest `g14diat0r` `francis/security-review` status on the deployed commit that is not `success`; or, when that commit has no trusted Francis status, no trusted success status on the reviewed head, or the head's latest trusted state is `pending`, `failure` or `error`;
 - the commit was pushed directly to `main` without a pull request;
 - more than one merged pull request claims the commit;
 - the deployed commit has no Francis status and its tree differs from the reviewed head's tree (for example, `main` moved and the merge combined other changes);
@@ -116,5 +116,5 @@ To deploy, open the **Deploy** workflow run for the commit on `main`. When `fran
 
 ## Limits
 
-- The status is trusted because only people with write access can set commit statuses, and `g14diat0r` is the only collaborator. It cannot prove which person or bot set it.
+- The gate trusts a `francis/security-review` status only when GitHub records `g14diat0r` as its creator. Statuses from other accounts are ignored. Because Francis posts as `g14diat0r`, the creator pin still cannot prove which person or bot used that account.
 - Both Pages projects report a GitHub source in the Cloudflare API, but every deployment so far is a direct upload (`ad_hoc`), neither repository has a webhook, and this morning's merges did not deploy on their own. If Cloudflare's Git integration were ever turned on for production builds, it would deploy on merge without these gates. Leave it off.
