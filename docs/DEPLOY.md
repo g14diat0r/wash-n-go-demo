@@ -2,7 +2,7 @@
 
 Production deploys of `site/` to the Cloudflare Pages project `wash-n-go-demo` (live at wash-n-go-demo.pages.dev) run from GitHub Actions, and only after two approvals, in this order:
 
-1. **Francis's security pass**, recorded as a commit status on the exact pull request head he reviewed.
+1. **Francis's security pass**, recorded as a commit status on the exact pull request head he reviewed, or on the merged commit on `main`.
 2. **Mitchell's own sign-off**, given with the Approve button on the `production` environment.
 
 If either approval is missing, nothing is deployed.
@@ -14,7 +14,7 @@ If either approval is missing, nothing is deployed.
 | Job | What it does |
 | --- | --- |
 | `deploy-test` | Runs `npm test` on the commit being deployed. |
-| `francis-gate` | Runs `scripts/francis-gate.cjs`. Passes only if that commit came from exactly one merged pull request into `main`, the pull request's final head commit has a latest `francis/security-review` status of `success`, the deployed commit's tree is identical to that head's tree, and the commit is still the tip of `main`. |
+| `francis-gate` | Runs `scripts/francis-gate.cjs`. Passes only if that commit came from exactly one merged pull request into `main`, the commit is still the tip of `main`, and either the latest `francis/security-review` status on that commit is `success`, or that commit has no Francis status, the pull request's final head has a latest status of `success`, and the deployed tree is identical to that head's tree. |
 | `deploy` | Waits for approval on the `production` environment. After approval it re-runs the Francis gate, checks that the Cloudflare token is present, installs the pinned Wrangler 4.177.0 with `npm ci` from the committed `package-lock.json`, and runs `./node_modules/.bin/wrangler pages deploy site --project-name wash-n-go-demo --branch main`. |
 
 Wrangler is the repository's only npm dependency, pinned exactly as a devDependency in `package.json`. `package-lock.json` records every transitive dependency and its integrity hash, and `npm ci` fails if the lockfile does not match. The install step has no Cloudflare token in its environment and skips package install scripts (`--ignore-scripts`). The deploy step runs the locally installed binary, so it downloads no packages.
@@ -23,7 +23,7 @@ The site and its tests need no npm packages. The existing CI workflow (`.github/
 
 ## How Francis records a pass
 
-Francis reviews the pull request and, when it passes, sets a commit status on the pull request's **final head SHA** (the head commit shown on the pull request, not the merge commit on `main`):
+Francis reviews the pull request and, when it passes, sets a commit status on the pull request's **final head SHA** (the head commit shown on the pull request). After a squash or stacked merge, he also sets the status on the merged commit on `main`:
 
 ```
 POST /repos/g14diat0r/wash-n-go-demo/statuses/<PR head SHA>
@@ -45,19 +45,21 @@ Through the GitHub connector, the equivalent is the "create a commit status" cal
 
 Rules for the pass:
 
-- Set it on the head SHA. A status on the merge commit does not count.
+- Set it on the head SHA. After a squash or stacked merge, also set it on the merge commit on `main`.
 - Any new push to the pull request creates a new head SHA with no status, so the old pass no longer applies and Francis reviews again.
 - To withdraw a pass, post the same context on the same SHA with `"state": "failure"`. The gate uses the latest status for the context.
-- Francis should set the status only after his review passes, and only on the head he reviewed.
+- Francis should set the status only after his review passes, on the head he reviewed, and on the `main` commit after he has checked the merged tree.
+
+The gate also passes when the latest `francis/security-review` status on the commit being deployed is `success`. After any squash or stacked merge, Francis checks the merged tree and re-posts on the main commit. If that commit has no Francis status, the gate uses the pull-request-head path above. If the latest Francis status on the deployed commit is `pending`, `failure`, `error`, or any other state besides `success`, the gate denies immediately.
 
 ## Why each gate fails closed
 
 **The Francis check fails, so the deploy job never starts.** `deploy` has `needs: francis-gate`. GitHub skips a job whose dependency failed, so a failed gate means `deploy` never starts, no approval is requested, and the Cloudflare token is never read. The gate exits non-zero for every uncertain case:
 
-- no `francis/security-review` status on the reviewed head, or its latest state is `pending`, `failure` or `error`;
+- a latest `francis/security-review` status on the deployed commit that is not `success`; or, when that commit has no Francis status, no success status on the reviewed head, or the head's latest state is `pending`, `failure` or `error`;
 - the commit was pushed directly to `main` without a pull request;
 - more than one merged pull request claims the commit;
-- the deployed tree differs from the reviewed head's tree (for example, `main` moved and the merge combined other changes);
+- the deployed commit has no Francis status and its tree differs from the reviewed head's tree (for example, `main` moved and the merge combined other changes);
 - the commit is no longer the tip of `main`, so an old commit cannot be redeployed over a newer one;
 - the run is not on `refs/heads/main` (a manual run from another branch);
 - any GitHub API error, timeout, permission error or unreadable response.

@@ -71,6 +71,7 @@ function passingRoutes(overrides = {}) {
     ["/git/commits/" + TARGET]: { tree: { sha: TREE } },
     ["/commits/" + TARGET + "/pulls?per_page=100"]: [mergedPr()],
     ["/git/commits/" + HEAD]: { tree: { sha: TREE } },
+    ["/commits/" + TARGET + "/status"]: { total_count: 0, statuses: [] },
     ["/commits/" + HEAD + "/status"]: { total_count: 1, statuses: [successStatus()] },
     ...overrides,
   };
@@ -91,10 +92,38 @@ describe("francis-gate", () => {
     assert.equal(result.head, HEAD);
   });
 
+  it("passes when the latest Francis status on the target commit is success", async () => {
+    const routes = passingRoutes({
+      ["/commits/" + TARGET + "/status"]: { total_count: 1, statuses: [successStatus()] },
+      ["/commits/" + HEAD + "/status"]: { total_count: 0, statuses: [] },
+    });
+    const result = await runGate(baseEnv(), fakeApi(routes));
+    assert.equal(result.ok, true);
+    assert.equal(result.pr, 7);
+    assert.equal(result.target, TARGET);
+  });
+
+  it("passes a direct target success even when the deployed tree differs from the PR head", async () => {
+    const routes = passingRoutes({
+      ["/git/commits/" + HEAD]: { tree: { sha: OTHER_TREE } },
+      ["/commits/" + TARGET + "/status"]: { total_count: 1, statuses: [successStatus()] },
+      ["/commits/" + HEAD + "/status"]: { total_count: 0, statuses: [] },
+    });
+    const result = await runGate(baseEnv(), fakeApi(routes));
+    assert.equal(result.ok, true);
+    assert.equal(result.target, TARGET);
+  });
+
+  it("uses the head-and-tree path when the target commit has no Francis status", async () => {
+    const result = await runGate(baseEnv(), fakeApi(passingRoutes()));
+    assert.equal(result.ok, true);
+    assert.equal(result.head, HEAD);
+  });
+
   it("sends the token only as an Authorization header and uses GET", async () => {
     const api = fakeApi(passingRoutes());
     await runGate(baseEnv(), api);
-    assert.equal(api.calls.length, 5);
+    assert.equal(api.calls.length, 6);
     for (const call of api.calls) {
       assert.equal(call.options.method, "GET");
       assert.equal(call.options.headers.Authorization, "Bearer test-token");
@@ -177,8 +206,37 @@ describe("francis-gate", () => {
     );
   });
 
-  it("denies when the deployed tree differs from the reviewed head tree", async () => {
+  it("denies when the deployed tree differs from the reviewed head tree and the target has no Francis status", async () => {
     await expectDenied(baseEnv(), passingRoutes({ ["/git/commits/" + HEAD]: { tree: { sha: OTHER_TREE } } }), /differs from the tree/);
+  });
+
+  it("denies a Francis status on the target that is not success, even if the head-and-tree path would pass", async () => {
+    for (const state of ["pending", "failure", "error"]) {
+      await expectDenied(
+        baseEnv(),
+        passingRoutes({ ["/commits/" + TARGET + "/status"]: { total_count: 1, statuses: [successStatus({ state })] } }),
+        /not success/
+      );
+    }
+  });
+
+  it("denies an incomplete Francis status list on the target commit", async () => {
+    await expectDenied(
+      baseEnv(),
+      passingRoutes({ ["/commits/" + TARGET + "/status"]: { total_count: 40, statuses: [successStatus()] } }),
+      /incomplete/
+    );
+  });
+
+  it("denies API errors when reading the target commit status", async () => {
+    await expectDenied(baseEnv(), passingRoutes({ ["/commits/" + TARGET + "/status"]: { status: 500 } }), /HTTP 500/);
+    await expectDenied(baseEnv(), passingRoutes({ ["/commits/" + TARGET + "/status"]: { throw: true } }), /request failed/);
+    await expectDenied(baseEnv(), passingRoutes({ ["/commits/" + TARGET + "/status"]: { badJson: true } }), /invalid JSON/);
+    await expectDenied(
+      baseEnv(),
+      passingRoutes({ ["/commits/" + TARGET + "/status"]: { body: { total_count: 1 } } }),
+      /unexpected status response/
+    );
   });
 
   it("denies a missing Francis status", async () => {
@@ -209,15 +267,18 @@ describe("francis-gate", () => {
     );
   });
 
-  it("denies a pass recorded on the merge commit instead of the PR head", async () => {
-    await expectDenied(
+  it("passes when Francis recorded success on the merge commit and the PR head has no status", async () => {
+    const result = await runGate(
       baseEnv(),
-      passingRoutes({
-        ["/commits/" + HEAD + "/status"]: { total_count: 0, statuses: [] },
-        ["/commits/" + TARGET + "/status"]: { total_count: 1, statuses: [successStatus()] },
-      }),
-      /no francis\/security-review status/
+      fakeApi(
+        passingRoutes({
+          ["/commits/" + HEAD + "/status"]: { total_count: 0, statuses: [] },
+          ["/commits/" + TARGET + "/status"]: { total_count: 1, statuses: [successStatus()] },
+        })
+      )
     );
+    assert.equal(result.ok, true);
+    assert.equal(result.target, TARGET);
   });
 
   it("denies an incomplete status list", async () => {
