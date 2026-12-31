@@ -127,6 +127,8 @@ describe("Wash N' Go static site", () => {
   it("allows no external URL except the studio return link", () => {
     const urlPattern = /https?:\/\/[^\s"'<>)]+/gi;
     for (const file of textFiles()) {
+      // npm metadata only; never published. Download URLs are checked in francis-gate.test.js.
+      if (file === path.join(ROOT, "package-lock.json")) continue;
       const text = read(file);
       const found = text.match(urlPattern) || [];
       for (const url of found) {
