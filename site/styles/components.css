@@ -24,8 +24,8 @@
 
 .btn-reserve {
   background: var(--clean-white);
-  color: var(--pop-red);
-  border-color: var(--pop-red);
+  color: var(--pop-red-dark);
+  border-color: var(--pop-red-dark);
 }
 
 .btn-reserve:hover {
@@ -271,7 +271,7 @@ button:disabled {
   min-height: 1.6rem;
   padding: 0.1rem 0.55rem;
   border-radius: var(--radius-pill);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -335,7 +335,7 @@ button:disabled {
   border-bottom: 1px solid #2a4a73;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 
 .board-row:nth-child(odd) {
@@ -408,7 +408,7 @@ button:disabled {
     grid-template-areas:
       "id size"
       "status time";
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     padding: 0.45rem 0.5rem;
   }
 
@@ -434,7 +434,7 @@ button:disabled {
 
   .board .status {
     white-space: nowrap;
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     letter-spacing: 0.02em;
     padding: 0.08rem 0.38rem;
   }
