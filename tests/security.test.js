@@ -114,7 +114,9 @@ function parseHeadersFile(text) {
       continue;
     }
     if (trimmed.startsWith("!") || /^\s*!\s*/.test(raw)) {
-      assert.fail("_headers contains an override rule: " + trimmed);
+      assert.equal(trimmed, "! Access-Control-Allow-Origin", "unexpected _headers detach line: " + trimmed);
+      assert.equal(inRoot, true, "_headers has a detach line outside the /* route block");
+      continue;
     }
     if (!/^\s/.test(raw)) {
       routeCount += trimmed === "/*" ? 1 : 0;
@@ -188,7 +190,11 @@ function localPathNeedles() {
 
 describe("Wash N' Go security hardening", () => {
   it("parses _headers as one route block with unique required headers", () => {
-    const headers = parseHeadersFile(read(path.join(SITE, "_headers")));
+    const rawHeaders = read(path.join(SITE, "_headers"));
+    assert.match(rawHeaders, /^\s*! Access-Control-Allow-Origin\s*$/m);
+    assert.equal(/Access-Control-Allow-Origin\s*:/i.test(rawHeaders), false, "Access-Control-Allow-Origin must not be set");
+    const headers = parseHeadersFile(rawHeaders);
+    assert.equal(Object.prototype.hasOwnProperty.call(headers, "Access-Control-Allow-Origin"), false);
     for (const [name, value] of Object.entries(REQUIRED_HEADERS)) {
       assert.equal(headers[name], value, "missing or incorrect header: " + name);
     }
