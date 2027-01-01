@@ -104,9 +104,12 @@ function isDisabled(attrs) {
 function parseHeadersFile(text) {
   const lines = text.split(/\r?\n/);
   const headers = {};
+  const jsHeaders = {};
   const seen = new Set();
+  const jsSeen = new Set();
   let routeCount = 0;
-  let inRoot = false;
+  let jsRouteCount = 0;
+  let current = null;
 
   for (const raw of lines) {
     const trimmed = raw.trim();
@@ -115,26 +118,44 @@ function parseHeadersFile(text) {
     }
     if (trimmed.startsWith("!") || /^\s*!\s*/.test(raw)) {
       assert.equal(trimmed, "! Access-Control-Allow-Origin", "unexpected _headers detach line: " + trimmed);
-      assert.equal(inRoot, true, "_headers has a detach line outside the /* route block");
+      assert.equal(current, "root", "_headers has a detach line outside the /* route block");
       continue;
     }
     if (!/^\s/.test(raw)) {
-      routeCount += trimmed === "/*" ? 1 : 0;
-      assert.equal(trimmed, "/*", "_headers may only declare a single /* route block");
-      inRoot = true;
+      if (trimmed === "/*") {
+        routeCount += 1;
+        current = "root";
+        continue;
+      }
+      if (trimmed === "/*.js") {
+        jsRouteCount += 1;
+        current = "js";
+        continue;
+      }
+      assert.equal(trimmed, "/*", "_headers may only declare the /* route block and the exact /*.js Content-Type rule");
       continue;
     }
-    assert.equal(inRoot, true, "_headers has a header outside the /* route block");
+    assert.equal(current === "root" || current === "js", true, "_headers has a header outside the allowed route blocks");
     const match = trimmed.match(/^([^:]+):\s*(.+)$/);
     assert.equal(Boolean(match), true, "unparsed _headers line: " + trimmed);
     const name = match[1].trim();
     const key = name.toLowerCase();
-    assert.equal(seen.has(key), false, "duplicate header name: " + name);
-    seen.add(key);
-    headers[name] = match[2].trim();
+    const value = match[2].trim();
+    if (current === "root") {
+      assert.equal(seen.has(key), false, "duplicate header name: " + name);
+      seen.add(key);
+      headers[name] = value;
+      continue;
+    }
+    assert.equal(key, "content-type", "the /*.js rule may only set Content-Type");
+    assert.equal(jsSeen.has(key), false, "duplicate header name: " + name);
+    jsSeen.add(key);
+    jsHeaders[name] = value;
   }
 
   assert.equal(routeCount, 1, "_headers must contain exactly one /* route block");
+  assert.equal(jsRouteCount, 1, "_headers must contain exactly one /*.js Content-Type rule");
+  headers.__js = jsHeaders;
   return headers;
 }
 
@@ -216,6 +237,24 @@ describe("Wash N' Go security hardening", () => {
 
     assert.equal(/unsafe-inline|unsafe-eval|data:/i.test(csp), false);
     assert.equal(headers["Strict-Transport-Security"].includes("preload"), false);
+    assert.equal(Object.prototype.hasOwnProperty.call(headers, "Content-Type"), false, "the /* block must not set Content-Type");
+  });
+
+  it("sets a single JavaScript Content-Type without joining or duplicating it", () => {
+    const rawHeaders = read(path.join(SITE, "_headers"));
+    const headers = parseHeadersFile(rawHeaders);
+    const jsHeaders = headers.__js;
+    assert.equal(jsHeaders["Content-Type"], "text/javascript; charset=utf-8");
+    assert.equal(Object.keys(jsHeaders).length, 1);
+    assert.equal(jsHeaders["Content-Type"].includes(","), false, "Content-Type must not be comma-joined");
+    assert.equal((rawHeaders.match(/^[ \t]*Content-Type:/gim) || []).length, 1);
+    assert.match(rawHeaders, /^\/\*\.js\n  Content-Type: text\/javascript; charset=utf-8\n?$/m);
+    const scripts = jsFiles();
+    assert.equal(scripts.length > 0, true, "site must ship at least one .js file");
+    for (const file of scripts) {
+      const rel = "/" + path.relative(SITE, file).split(path.sep).join("/");
+      assert.equal(rel.endsWith(".js"), true, rel);
+    }
   });
 
   it("keeps HTML and SVG free of inline script, style, handlers, and dangerous embeds", () => {
